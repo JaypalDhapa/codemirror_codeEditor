@@ -1,0 +1,322 @@
+/* ── Theme Variables ── */
+[data-theme="light"] {
+    --color-bg-toolbar: #f4f4f5;
+    --color-bg-root: #ffffff;
+    --color-bg-drag: #f0f0f0;
+    --color-bg-mobile-tabs: #f4f4f5;
+  
+    --color-border-main: #e0e0e0;
+    --color-border-toolbar-right: #e8e8e8;
+  
+    --color-tab-default: #888888;
+    --color-tab-hover: #333333;
+    --color-tab-active: #0066cc;
+  
+    --color-size-label: #aaaaaa;
+    --color-drag-dots: #bbbbbb;
+    --color-preview-label: #999999;
+  
+    --color-drag-hover-bg: #dce8ff;
+    --color-drag-hover-border: #99b4f0;
+  
+    --color-icon:#000;
+  
+    --color-gutter-border:none;
+  
+  
+  }
+  
+  [data-theme="dark"] {
+    --color-bg-toolbar: #1e1e1e;
+    --color-bg-root: #121212;
+    --color-bg-drag: #2a2a2a;
+    --color-bg-mobile-tabs: #1e1e1e;
+  
+    --color-border-main: #333333;
+    --color-border-toolbar-right: #2c2c2c;
+  
+    --color-tab-default: #908f8f;
+    --color-tab-hover: #cccccc;
+    --color-tab-active: #4d9fff;
+    /* --color-tab-active: #ffffff; */
+  
+    --color-size-label: #d1cece;
+    --color-drag-dots: #444444;
+    --color-preview-label: #999999;
+  
+    --color-drag-hover-bg: #1e2d4a;
+    --color-drag-hover-border: #3a5a9a;
+  
+    --color-icon:#f0eded;
+    --color-gutter-border:#3c3c3c;
+  
+  
+  
+  
+  }
+  
+  /* ── Root ── */
+  .root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--color-bg-root);
+    overflow: hidden;
+  }
+  
+  /* ── Toolbar ── */
+  .toolbar {
+    display: flex;
+    align-items: stretch;
+    height: 50px;
+    background: var(--color-bg-toolbar);
+    border-bottom: 1px solid var(--color-border-main);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  
+  .langTabs {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .langTabs::-webkit-scrollbar { display: none; }
+  
+  .langTab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-family: sans-serif;
+    color: var(--color-tab-default);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer; 
+    white-space: nowrap;
+    height: 100%;
+    transition: color 0.15s;
+  }
+  .langTab:hover { color: var(--color-tab-hover); }
+  
+  .langTabActive {
+    color: var(--color-tab-active);
+    border-bottom: 2px solid var(--color-tab-active);
+    font-weight: 500;
+  }
+  
+  /* Right toolbar */
+  .toolbarRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    flex-shrink: 0;
+    border-left: 1px solid var(--color-border-toolbar-right);
+  }
+  
+  .sizeLabel {
+    font-size: 17px;
+    color: var(--color-size-label);
+    font-family: monospace;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+  
+  .sizeLabel_mobile {
+    display: none;
+  }
+  
+  @media (max-width: 700px) {
+    .sizeLabel {
+      display: none;
+    }
+  }
+  
+  .runBtn {
+    padding: 8px 27px;
+    font-size: 12px;
+    font-weight: 500;
+    background: #1da356;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.12s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .runBtn:hover { background: #27ae60; }
+  
+  .runBtnPending {
+    background: #e67e22;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .runBtnPending:hover { background: #d35400; }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.75; }
+  }
+  
+  /* ── Mobile tab bar — hidden on desktop ── */
+  .mobileTabs {
+    display: none;
+  }
+  
+  /* ── Split pane (desktop default) ── */
+  .splitPane {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    overflow: hidden ;
+    min-height: 0;
+  }
+
+  /* Editor pane */
+  .editorPane {
+    flex-shrink: 0;
+    flex-grow: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: calc(var(--split) - 3px);
+  }
+  
+  .editorInner {
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Drag handle */
+  .dragHandle {
+    flex-shrink: 0;
+    width: 6px;
+    background: var(--color-bg-drag);
+    border-left: 1px solid var(--color-border-main);
+    border-right: 1px solid var(--color-border-main);
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background 0.15s;
+  }
+  .dragHandle:hover,
+  .dragHandle:active {
+    background: var(--color-drag-hover-bg);
+    border-color: var(--color-drag-hover-border);
+  }
+  
+  .dragDots {
+    display: block;
+    width: 3px;
+    height: 24px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--color-drag-dots) 0px,
+      var(--color-drag-dots) 3px,
+      transparent 3px,
+      transparent 7px
+    );
+    border-radius: 2px;
+  }
+  
+  /* Preview pane */
+  .previewPane {
+    flex-shrink: 0;
+    flex-grow: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: calc(var(--split) - 3px);
+  }
+  
+  .previewLabel {
+    flex-shrink: 0;
+    height: 28px;
+    line-height: 28px;
+    padding: 0 12px;
+    font-size: 11px;
+    color: #999999;
+    background: #fafafa;
+    border-bottom: 1px solid #eeeeee;
+    font-family: sans-serif;
+  }
+  
+  .previewFrame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #ffffff;
+  }
+  
+  /* ── Mobile layout ── */
+  @media (max-width: 700px) {
+    .mobileTabs {
+      display: flex;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--color-border-main);
+      background: var(--color-bg-mobile-tabs);
+    }
+  
+    .mobileTab {
+      flex: 1;
+      height: 38px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: sans-serif;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      color: var(--color-tab-default);
+      transition: color 0.15s;
+    }
+    .mobileTab:hover { color: var(--color-tab-hover); }
+    .mobileTabActive {
+      color: var(--color-tab-active);
+      border-bottom: 2px solid var(--color-tab-active);
+      font-weight: 500;
+    }
+  
+    .splitPane {
+      flex-direction: column;
+      position: relative;
+    }
+  
+    .editorPane,
+    .previewPane {
+      width: 100% !important;
+      flex: 1;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      visibility: visible;
+      pointer-events: auto;
+      transition: visibility 0s;
+    }
+  
+    .editorPane[data-hidden="true"],
+    .previewPane[data-hidden="true"] {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  
+    .dragHandle {
+      display: none;
+    }
+  }

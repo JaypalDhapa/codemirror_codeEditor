@@ -1,0 +1,49 @@
+import { EditorView } from "@codemirror/view";
+import { HighlightStyle,syntaxHighlighting } from "@codemirror/language";
+
+const createTheme = ({variant,settings,styles})=>{
+    const theme = EditorView.theme(
+        {
+          "&": {
+            backgroundColor: settings.background,
+            color: settings.foreground,
+          },
+          
+          ".cm-content": {
+            // fontSize: "25px",
+            caretColor: settings.caret,
+          },
+    
+          ".cm-cursor, .cm-dropCursor": {
+            borderLeftColor: settings.caret,
+          },
+    
+          "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection":
+            {
+              backgroundColor: settings.selection,
+            },
+    
+          ".cm-activeLine": {
+            backgroundColor: settings.lineHighlight,
+          },
+    
+          ".cm-gutters": {
+            backgroundColor: settings.gutterBackground,
+            color: settings.gutterForeground,
+          },
+    
+          ".cm-activeLineGutter": {
+            backgroundColor: settings.lineHighlight,
+          },
+        },
+        {
+          dark: variant === "dark",
+        }
+      );
+    
+      const highlightStyle = HighlightStyle.define(styles);
+    
+      return [theme, syntaxHighlighting(highlightStyle)];
+}
+
+export default createTheme;
